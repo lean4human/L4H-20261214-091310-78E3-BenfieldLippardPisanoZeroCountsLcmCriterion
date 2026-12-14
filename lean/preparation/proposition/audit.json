@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "下标 0 和 1 分别定义。K=0 时交替取 0、1。负偶 K 也有定义。",
+      "clause": "recurrence",
+      "conclusion": "Target.lean 第 4–7 行以 0、1、i+2 三个分支实现同一递推。",
+      "definitions": "初值 F_{K,0}=0、F_{K,1}=1，后续项为 K 乘前项再加前两项。",
+      "dependencies": "候选 Solution.lean 第 8–12 行用二步归纳识别上游 kFib。",
+      "hypotheses": "递推适用于任意整数 K，偶性属于题设。",
+      "nonvacuity": "K=2 给出 0、1、2、5、12、29，供两条分支的例子使用。",
+      "quantifiers": "K 是整数，递推下标遍历自然数。主命题量化 K 后施加偶性。",
+      "scope_and_credit": "PDF 第 5 页 §4 给出第二系数固定为一的递推。两种译文均用行内数学标记写出三个公式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 时首次正返回是一步。d=0 超出主命题范围。",
+      "clause": "period",
+      "conclusion": "Target.lean 第 10–12 行的 Function.minimalPeriod 就是该状态的首次正返回时间。",
+      "definitions": "从模 d 的 (0,1) 出发，状态 (x,y) 映到 (y,Ky+x)，第 j 步是相邻两项。",
+      "dependencies": "upstream.lean 第 140–194 行证明相邻项状态与首次返回。候选 Solution.lean 第 47 行以 rfl 识别周期。",
+      "hypotheses": "d>0 保证状态空间有限，逆映射 (u,v)↦(v−Ku,u) 保证初始状态返回。",
+      "nonvacuity": "K=2、d=10 的首次返回为 12 步。",
+      "quantifiers": "对整数 K 与正自然数 d 取首次正返回时间。",
+      "scope_and_credit": "PDF 第 6 页命题 4.8 的证明用相邻 0、1 刻画返回。中英文的 π_K(d)、相邻项对及初始对的行内标记一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "初始下标零排除。d=1 时首个正零下标是 1。正模数下备用值 0 不会被采用。",
+      "clause": "rank",
+      "conclusion": "Target.lean 第 15–19 行在正模数走存在分支，得到 α_K(d)。",
+      "definitions": "条件是 F_{K,i} 在 ZMod d 中为零，Nat.find 返回满足条件的最小 i。",
+      "dependencies": "upstream.lean 第 36–60 行证明入点等于首个正零下标。候选 Solution.lean 第 14–43 行通过单位 Lucas 零项整除判据证明 Nat.find 与 rank 相等。",
+      "hypotheses": "首次正返回时首坐标为零，给出正零下标的见证。",
+      "nonvacuity": "K=2 时 d=5 的秩为 3，d=10 的秩为 6。",
+      "quantifiers": "对整数 K 与正自然数 d，在正自然数中最小化下标。",
+      "scope_and_credit": "PDF 第 5–6 页定义 4.6 及引理 4.7 的证明采用首个正零下标。中英文标记 α_K(d) 及 F_{K,j}。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "计入 i=0，排除 i=π_K(d)。d=1 时计数为一。",
+      "clause": "zero-count",
+      "conclusion": "Target.lean 第 22–24 行恰取 ω_K(d)，每个零下标计一次。",
+      "definitions": "Finset.range 枚举半开区间，以 F_{K,i} 在 ZMod d 中等于零筛选，并取基数。",
+      "dependencies": "候选 Solution.lean 第 45–48 行用相同递推与周期识别计数。upstream.lean 第 264–295 行证明计数乘秩等于周期。",
+      "hypotheses": "首次正返回期为正，所以区间包含初项零。",
+      "nonvacuity": "K=2、d=5 的周期为 12，零下标为 0、3、6、9，计数为四。",
+      "quantifiers": "对每个正模数 d，在自然下标 0≤i<π_K(d) 上计数。",
+      "scope_and_credit": "PDF 第 1 页定义一周期的零项数，第 5 页定理 4.2 归功 Renault。中英文均标记 ω_K(d) 与同一半开区间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许负偶 K、零 K、模数一和共享因子，合并模数仍为正。",
+      "clause": "parameter-and-moduli",
+      "conclusion": "Target.lean 第 28 行与 README 第 21 行及登记中英文的域对应。",
+      "definitions": "Even K 表示 K 为偶数，Even m ∨ Even n 表示至少一个输入模数为偶数。",
+      "dependencies": "周期与秩的最小公倍数关系由同时约化与同时整除得到，适用于有公因子的输入。",
+      "hypotheses": "保留两条正性、K 的偶性及 m,n 的偶性析取。允许任一侧偶或两侧都偶。",
+      "nonvacuity": "K=2 时 (4,10) 两侧都偶且有公因子，(1,10) 仅 n 为偶，(4,5) 仅 m 为偶。",
+      "quantifiers": "对所有整数 K 及正自然数 m,n。",
+      "scope_and_credit": "PDF 第 14 页保留两条奇偶要求。第 5 页 §4 指定正模数，第 13 页定理 4.31 明用偶整数 K。第 12 页定理 4.30 的正 K 条件属于该定理。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 可满足其计数前提，n=1 的计数无法满足 n 侧条件。",
+      "clause": "input-counts",
+      "conclusion": "Target.lean 第 29–30 行保留原题两侧输入的方向及两个分支。",
+      "definitions": "两个零项数均取各自的 K-Fibonacci 半开周期零项个数。",
+      "dependencies": "由周期等于秩乘零项数，m 侧周期等于其秩，n 侧周期等于其秩乘 w。",
+      "hypotheses": "ω_K(m)=1，且 ω_K(n)=2 或 ω_K(n)=4。Lean 用等式的析取表达 n 的成员条件。",
+      "nonvacuity": "K=2 时 m=4 的零项数为一，n=10 为二，n=5 为四。",
+      "quantifiers": "对同一组 K,m,n 先约束 m 的零项数，再约束 n 的零项数。",
+      "scope_and_credit": "PDF 第 14 页 Question 4.32 明列两侧条件。中英文题面和假设均以行内标记保留角色与输入集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Target.lean 第 31–33 行使用 ↔ 与 ≤。等号处商为一，严格低于阈值时商大于一。",
+      "clause": "equivalence",
+      "conclusion": "合并计数为 lcm(a,wb)/lcm(a,b)。分母为正且整除分子，商为一恰当 wb 整除 lcm(a,b)。奇素数的指数条件自动满足。二的条件为 v₂(b)+v₂(w)≤max(v₂(a),v₂(b))，因 v₂(w)>0 等价于 v₂(b)+v₂(w)≤v₂(a)。",
+      "definitions": "设 a=α_K(m)、b=α_K(n)、w=ω_K(n)。Nat.lcm 为最小公倍数，padicValNat 2 为正整数二进赋值。",
+      "dependencies": "PDF 第 5 页定理 4.2–4.3 给出乘积和 lcm 恒等式。upstream.lean 第 309–315 行使用第 297–306 行的计数商与第 203–252 行的二进判据证明双向结论。",
+      "hypotheses": "a,b 为正，w∈{2,4}，因此 v₂(w)>0。同时保留正性与奇偶前提。",
+      "nonvacuity": "K=2 时 (4,10)、(4,5) 恰达阈值且合并计数为一，(2,12)、(2,5) 低于阈值且合并计数为二。",
+      "quantifiers": "对每组满足全部前提的 K,m,n 证明双向判据。",
+      "scope_and_credit": "Benfield 与 Lippard 提出原问，Renault 得基础恒等式归功，登记的 TrureTuring 声明给出完整判据。中英登记与冻结英文 README 的独立 $$ 公式块逐字符一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=2、m=4 时 v₂(a)=2。n=10 有 v₂(b)=1、w=2，n=5 有 v₂(b)=0、w=4，两例都取等。",
+      "clause": "threshold-cases",
+      "conclusion": "各分支分别要求 v₂(a)≥v₂(b)+1 及 v₂(a)≥v₂(b)+2，两者都包含等号。",
+      "definitions": "正整数 t 的 v₂(t) 是 2 在 t 中的指数。v₂(2)=1，v₂(4)=2。",
+      "dependencies": "upstream.lean 第 243–252 行计算两种 w 的 padicValNat 2，并以非严格不等式复用幂二因子判据。",
+      "hypotheses": "w=2 使用增量一，w=4 使用增量二。两个秩为正。",
+      "nonvacuity": "K=2、m=8 配 n=10 或 n=5 分别在两条分支严格高于阈值，合并计数均为一。",
+      "quantifiers": "在 n 侧零项数为二和为四的两条分支内分别比较秩的二进赋值。",
+      "scope_and_credit": "两种译文均明写至少及阈值取等。中文另以 $2$ 标记赋值的底数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 m=1 且题设成立时，lcm(1,n)=n，左侧条件为假。右侧也为假，因为 v₂(α_K(1))=0 且 v₂(w)>0。",
+      "clause": "modulus-one",
+      "conclusion": "Target.lean 第 10–24 行给出周期、秩及计数均为一，与 README 第 21 行一致。",
+      "definitions": "ZMod 1 只有一个元素，初始状态固定，所有下标均为零下标。",
+      "dependencies": "三个值直接来自冻结定义。PDF 第 1 页载有 ω(1)=1 的惯例。候选的适配适用于全部正模数。",
+      "hypotheses": "d=1 是正模数。把它作为 m 时，n 必须为偶且零项数为二或四。",
+      "nonvacuity": "K=2、m=1、n=10 合法，n 的周期、秩、零项数分别为 12、6、2。",
+      "quantifiers": "对每个整数 K 在模数 d=1 评价周期、秩和计数。",
+      "scope_and_credit": "冻结英文和登记中文均明确写出模数一的三个值，保留 Question 4.32 的其余前提。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9961dc13dba3f44a20d723145bc3576be4992062fee0798f9eb6a689be624e23",
+  "repository": "lean4human/L4H-20261214-091310-78E3-BenfieldLippardPisanoZeroCountsLcmCriterion",
+  "reviewer_operation": "site-review-InSze5DI6QfW8UNXY8cQKIAUYwqFIHkeYxqsXjxmAqw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接从固定 PDF 第 14 页提取 Question 4.32，并用 paper.txt 对照。第 1 页核对作者、题名、版本、日期及模一惯例，第 5 页 §4 核对定义与定理 4.2–4.3，第 6 页命题 4.8 核对返回。第 7 页定理 4.19 明引 Renault 2013 定理 1 并取第二系数为一，第 16 页参考文献 [14] 核对作者和出版坐标。第 12 页定理 4.30、第 13 页表 7 和 Pell 例子定位动机。登记 open-as-of 对应 v2 的提问日期，prior-solution 指向指定上游修订的第 309 行。逐式核对中英文题面中的递推、相邻项对与初始对、正下标、半开区间、两组零项数、lcm、三处二进赋值和阈值。行内公式以 $ 配对，独立的 $$ 公式块在冻结 README 和中英文登记中相同，使用 Longleftrightarrow 与 le。固定 upstream.lean 第 309–315 行含完整正向与反向证明。候选 Solution.lean 第 8–48 行识别递推、秩和计数，第 50–55 行将 wishpool_solution 归约到 question432_exact。上游提交与文件的绑定依据 repair-identity.json 及此前评审的本地 blob 见证，本席重算随附源码摘要。冻结 sourceRevision 为 4f3897b068e335f27c20b0eeacf4046023f428ce，登记 revision 为 1。SHA-256 为 README.md 3e82677ac1fe5c76f234f36defa81c9b21e867817cce27acf2f1a51f2f806c1d，Target.lean a4668ce22cd0f7d5a81736dd32bf785b9b4eb375b8e9141cfde4c02d416efcf3，context.json 49bac1426c74c6305f8ac623991e86b7486cdae5868a2c4b2ed24a180ef3cd4c，registered-context.json 56a564ebdea4df3ebf97f3c34f53b050e68fd3965a5fe6381b02edcc84221e00，review-schema.json 5050dcd448148a32971178b982a729930785824b384220084d31ff760aee5c8c，paper.pdf 747387982674884ef6a551d2c336df3cb8bb602af3e3d982522473994b16c7d7，paper.txt 8f2d4574ccabdef7f1614f1b07c4f0e5bdca5c9859ce5e5098efbe63d06c9c1e，upstream.lean 746609820195f8ead0facf5336e737cb60749a15d95be9c66a95006ded9b1316，Solution.lean 8a4439a07d848c983d767f9072fe5de878caaaa135108ce721eda6f382297717。",
+  "source_digest": "3e82677ac1fe5c76f234f36defa81c9b21e867817cce27acf2f1a51f2f806c1d",
+  "target_id": "proposition"
+}

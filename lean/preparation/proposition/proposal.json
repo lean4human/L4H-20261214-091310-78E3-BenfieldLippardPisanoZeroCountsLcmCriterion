@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_{K,0}=0$, $F_{K,1}=1$, and $F_{K,j+2}=K F_{K,j+1}+F_{K,j}$.",
+      "id": "recurrence",
+      "lean_fragment": "def benfieldLippard432Fib (K : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | i + 2 => K * benfieldLippard432Fib K (i + 1) + benfieldLippard432Fib K i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive modulus $d$, let $\\pi_K(d)$ be the first positive return time of $(F_{K,j},F_{K,j+1})$ to $(0,1)$ modulo $d$.",
+      "id": "period",
+      "lean_fragment": "noncomputable def benfieldLippard432Period (K : ℤ) (d : ℕ) : ℕ :=\n  Function.minimalPeriod\n    (fun state : ZMod d × ZMod d => (state.2, (K : ZMod d) * state.2 + state.1)) (0, 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\alpha_K(d)$ be the first positive index at which $F_{K,j}$ is zero modulo $d$",
+      "id": "rank",
+      "lean_fragment": "noncomputable def benfieldLippard432Rank (K : ℤ) (d : ℕ) : ℕ := by\n  classical\n  exact if h : ∃ i : ℕ, 0 < i ∧ (benfieldLippard432Fib K i : ZMod d) = 0 then\n    Nat.find h\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $\\omega_K(d)$ count the zero residues at indices $0\\le j<\\pi_K(d)$.",
+      "id": "zero-count",
+      "lean_fragment": "noncomputable def benfieldLippard432Order (K : ℤ) (d : ℕ) : ℕ :=\n  ((Finset.range (benfieldLippard432Period K d)).filter\n    (fun i => (benfieldLippard432Fib K i : ZMod d) = 0)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $K$ is an even integer. The moduli $m$ and $n$ are positive integers and at least one is even. They may share a factor.",
+      "id": "parameter-and-moduli",
+      "lean_fragment": "  ∀ (K : ℤ) (m n : ℕ), 0 < m → 0 < n → Even K → (Even m ∨ Even n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two input zero counts are $\\omega_K(m)=1$ and $\\omega_K(n)\\in\\{2,4\\}$.",
+      "id": "input-counts",
+      "lean_fragment": "    benfieldLippard432Order K m = 1 →\n    (benfieldLippard432Order K n = 2 ∨ benfieldLippard432Order K n = 4) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\omega_K(\\operatorname{lcm}(m,n))=1\n\\quad\\Longleftrightarrow\\quad\nv_2(\\alpha_K(n))+v_2(\\omega_K(n))\\le v_2(\\alpha_K(m)).\n$$",
+      "id": "equivalence",
+      "lean_fragment": "    (benfieldLippard432Order K (Nat.lcm m n) = 1 ↔\n      padicValNat 2 (benfieldLippard432Rank K n) + padicValNat 2 (benfieldLippard432Order K n)\n        ≤ padicValNat 2 (benfieldLippard432Rank K m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $v_2(t)$ is the exponent of two in the positive integer $t$. The required valuation at $m$ is at least one above that at $n$ when $\\omega_K(n)=2$, and at least two above it when $\\omega_K(n)=4$. Equality at the threshold is included.",
+      "id": "threshold-cases",
+      "lean_fragment": "    (benfieldLippard432Order K n = 2 ∨ benfieldLippard432Order K n = 4) →\n    (benfieldLippard432Order K (Nat.lcm m n) = 1 ↔\n      padicValNat 2 (benfieldLippard432Rank K n) + padicValNat 2 (benfieldLippard432Order K n)\n        ≤ padicValNat 2 (benfieldLippard432Rank K m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At modulus one the period, rank, and zero count are all one.",
+      "id": "modulus-one",
+      "lean_fragment": "noncomputable def benfieldLippard432Period (K : ℤ) (d : ℕ) : ℕ :=\n  Function.minimalPeriod\n    (fun state : ZMod d × ZMod d => (state.2, (K : ZMod d) * state.2 + state.1)) (0, 1)\n\n/-- The first positive zero index. A positive modulus always has such an index. -/\nnoncomputable def benfieldLippard432Rank (K : ℤ) (d : ℕ) : ℕ := by\n  classical\n  exact if h : ∃ i : ℕ, 0 < i ∧ (benfieldLippard432Fib K i : ZMod d) = 0 then\n    Nat.find h\n  else 0\n\n/-- The number of zero residues in one period, with the initial zero included. -/\nnoncomputable def benfieldLippard432Order (K : ℤ) (d : ℕ) : ℕ :=\n  ((Finset.range (benfieldLippard432Period K d)).filter\n    (fun i => (benfieldLippard432Fib K i : ZMod d) = 0)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f3897b068e335f27c20b0eeacf4046023f428ce",
+  "reading": {
+    "en": {
+      "contribution": "The target answers Question 4.32 for an even integer K, positive moduli m,n with at least one even, and the specified directional zero counts. The combined zero count is one exactly when the 2-adic valuation of the rank at m is at least the sum of the 2-adic valuations of the rank and zero count at n. Both threshold equalities are included.",
+      "credit": "Brennan Benfield and Oliver Lippard posed Question 4.32 on printed page 14 of arXiv:2407.20048v2 (30 January 2025). Their Theorems 4.2, 4.3 and 4.19 credit Marc Renault for the underlying identities. The registered TrureTuring theorem question432_exact at revision 6b6efb576108c224a5ba9cb8b28c2acd83eb8742 gives the complete equivalence.",
+      "motivation": "The even-parameter table leaves the combined zero count ambiguous when one input has one zero and the other has two or four. The rank valuations at two determine when the combined period equals the combined rank.",
+      "statement": "Let $F_{K,0}=0$, $F_{K,1}=1$, and $F_{K,j+2}=K F_{K,j+1}+F_{K,j}$. For a positive modulus $d$, let $\\pi_K(d)$ be the first positive return time of $(F_{K,j},F_{K,j+1})$ to $(0,1)$ modulo $d$. Let $\\alpha_K(d)$ be the first positive index at which $F_{K,j}$ is zero modulo $d$, and let $\\omega_K(d)$ count the zero residues at indices $0\\le j<\\pi_K(d)$.\n\nBenfield and Lippard ask when $\\omega_K(\\operatorname{lcm}(m,n))=1$ for even $K$ and at least one of $m,n$ even, assuming $\\omega_K(m)=1$ and $\\omega_K(n)\\in\\{2,4\\}$. The exact answer is\n$$\n\\omega_K(\\operatorname{lcm}(m,n))=1\n\\quad\\Longleftrightarrow\\quad\nv_2(\\alpha_K(n))+v_2(\\omega_K(n))\\le v_2(\\alpha_K(m)).\n$$\nHere $v_2(t)$ is the exponent of two in the positive integer $t$. The required valuation at $m$ is at least one above that at $n$ when $\\omega_K(n)=2$, and at least two above it when $\\omega_K(n)=4$. Equality at the threshold is included.",
+      "title": "Benfield and Lippard’s Question 4.32 on Pisano zero counts at a least common multiple"
+    },
+    "zh": {
+      "contribution": "冻结目标在偶整数 K、至少一个为偶数的正模数 m,n 及原题指定的两侧零项数下给出充要判据。合并零项数为一恰当 m 的秩的二进赋值达到 n 的秩与零项数的二进赋值之和，包含两条分支的阈值等号。",
+      "credit": "Brennan Benfield 与 Oliver Lippard 在 arXiv:2407.20048v2（2025 年 1 月 30 日）印刷第 14 页提出问题 4.32。论文定理 4.2、4.3 和 4.19 将基础恒等式归于 Marc Renault。登记所引修订 6b6efb576108c224a5ba9cb8b28c2acd83eb8742 的 TrureTuring 定理 question432_exact 证明完整双向判据。",
+      "motivation": "偶参数的表格在一侧零项数为一、另一侧为二或四时留有歧义。两侧秩的二进赋值决定合并周期何时等于合并秩。",
+      "statement": "令 $F_{K,0}=0$、$F_{K,1}=1$，并令 $F_{K,j+2}=K F_{K,j+1}+F_{K,j}$。对于正模数 $d$，记 $\\pi_K(d)$ 为相邻项对 $(F_{K,j},F_{K,j+1})$ 在模 $d$ 下首次回到 $(0,1)$ 的正步数，$\\alpha_K(d)$ 为首个使 $F_{K,j}$ 模 $d$ 为零的正下标，$\\omega_K(d)$ 为 $0\\le j<\\pi_K(d)$ 内的零项数。\n\n对偶数 $K$ 和至少一个为偶数的模数 $m,n$，若 $\\omega_K(m)=1$ 且 $\\omega_K(n)\\in\\{2,4\\}$，Benfield 与 Lippard 问何时 $\\omega_K(\\operatorname{lcm}(m,n))=1$。精确判据为\n$$\n\\omega_K(\\operatorname{lcm}(m,n))=1\n\\quad\\Longleftrightarrow\\quad\nv_2(\\alpha_K(n))+v_2(\\omega_K(n))\\le v_2(\\alpha_K(m)).\n$$\n这里 $v_2(t)$ 是正整数 $t$ 中因子 $2$ 的指数。若 $\\omega_K(n)=2$，则 $m$ 的秩的二进赋值须至少比 $n$ 的高一。若 $\\omega_K(n)=4$，则须至少高二。达到阈值的等号情形也成立。",
+      "title": "Benfield 与 Lippard 的问题 4.32：最小公倍数的 Pisano 周期零项数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-091310-78E3-BenfieldLippardPisanoZeroCountsLcmCriterion",
+  "review_scope": {
+    "boundary_cases": "计入初项零，排除周期末端。模一的周期、秩和零项数均为一。允许共享因子、仅 n 为偶及负偶 K。两个分支各自的阈值等号均成立。",
+    "correspondence": {
+      "conclusion": "Target.lean 第 31–33 行使用 Nat.lcm 及 ↔，右侧以 ≤ 比较 v₂(α_K(n))+v₂(ω_K(n)) 与 v₂(α_K(m))，和 README 第 8–12 行及两种登记译文一致。",
+      "correspondence": "冻结目标真实对应 Question 4.32 的完整答案。英文登记的题名、题面、出处和假设均可在冻结 README 找到连续字节。中文的数学对象、方向、取值与阈值一致。",
+      "definitions": "README 第 5、13 行与 Target.lean 第 4–24、32–33 行分别用相邻状态的首次正返回、首个正零下标、半开区间过滤计数及二进赋值表示全部量。",
+      "hypotheses": "Target.lean 第 28–30 行保留正模数、Even K、Even m ∨ Even n、m 侧等于一及 n 侧等于二或四。",
+      "reviewer": "site-review-InSze5DI6QfW8UNXY8cQKIAUYwqFIHkeYxqsXjxmAqw",
+      "scope": "覆盖正模数的原问范围，至少一个为偶且允许有公因子。猜想 4.33 是同页随后出现的独立单模数命题。",
+      "source_statement": "arXiv:2407.20048v2 §4.2 印刷及 PDF 第 14 页 Question 4.32 问在偶 K、至少一个模数为偶、ω_K(m)=1 及 ω_K(n)∈{2,4} 下，合并零项数何时为一。冻结 README 第 7–13 行先转述问题，再给出判据。"
+    },
+    "dependencies": "数学推导用 PDF 第 5 页定理 4.2–4.3 与第 7 页定理 4.19 归于 Renault 的关系，以及正整数的素因子指数。固定 TrureTuring 模块实现这些关系及完整判据，候选解答适配到逐字一致的冻结目标。本席复核限于源码及数学校验。",
+    "domains": "K∈ℤ，递推下标在 ℕ，m,n 为正自然数且 Nat.lcm m n 为正。正模数下周期和秩均存在且为正，n 的零项数为二或四。结论的三处 padicValNat 2 的输入均为正。",
+    "nonvacuity": "以 Python 直接迭代模相邻项对至首次正返回。枚举偶 K∈[−12,12]、1≤m,n≤60，得符合题设的 7,518 组，其中 2,944 组有公因子、194 组 m=1、1,418 组仅 n 为偶、3,759 组 K 为负。w=2 的阈值下方、等号、上方分别有 4,838、946、754 组，w=4 分别有 442、242、296 组。周期和秩的 lcm 关系、计数商与双向判据均一致。",
+    "preparer": "site-publication-4f3897b068e335f27c20b0eeacf4046023f428ce",
+    "reviewer": "site-review-InSze5DI6QfW8UNXY8cQKIAUYwqFIHkeYxqsXjxmAqw",
+    "source_sha256": "3e82677ac1fe5c76f234f36defa81c9b21e867817cce27acf2f1a51f2f806c1d",
+    "target_digest": "a4668ce22cd0f7d5a81736dd32bf785b9b4eb375b8e9141cfde4c02d416efcf3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "arXiv:2407.20048v2, 30 January 2025, Section 4.2, printed page 14, Question 4.32, immediately before Conjecture 4.33.",
+    "path": "README.md",
+    "prior_credit": "Brennan Benfield and Oliver Lippard posed Question 4.32. The paper gives the nearby multiplication table and credits Marc Renault for the period, rank, and order identities used here. The TrureTuring declaration question432_exact gives the complete two-adic criterion in the printed range.",
+    "revision": "4f3897b068e335f27c20b0eeacf4046023f428ce",
+    "sha256": "3e82677ac1fe5c76f234f36defa81c9b21e867817cce27acf2f1a51f2f806c1d"
+  },
+  "source_digest": "3e82677ac1fe5c76f234f36defa81c9b21e867817cce27acf2f1a51f2f806c1d",
+  "sources": {
+    "README.md": {
+      "sha256": "3e82677ac1fe5c76f234f36defa81c9b21e867817cce27acf2f1a51f2f806c1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The integer sequence from Question 4.32. -/\ndef benfieldLippard432Fib (K : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | i + 2 => K * benfieldLippard432Fib K (i + 1) + benfieldLippard432Fib K i\n\n/-- The first positive return time of the modular state with consecutive entries. -/\nnoncomputable def benfieldLippard432Period (K : ℤ) (d : ℕ) : ℕ :=\n  Function.minimalPeriod\n    (fun state : ZMod d × ZMod d => (state.2, (K : ZMod d) * state.2 + state.1)) (0, 1)\n\n/-- The first positive zero index. A positive modulus always has such an index. -/\nnoncomputable def benfieldLippard432Rank (K : ℤ) (d : ℕ) : ℕ := by\n  classical\n  exact if h : ∃ i : ℕ, 0 < i ∧ (benfieldLippard432Fib K i : ZMod d) = 0 then\n    Nat.find h\n  else 0\n\n/-- The number of zero residues in one period, with the initial zero included. -/\nnoncomputable def benfieldLippard432Order (K : ℤ) (d : ℕ) : ℕ :=\n  ((Finset.range (benfieldLippard432Period K d)).filter\n    (fun i => (benfieldLippard432Fib K i : ZMod d) = 0)).card\n\n/-- The exact valuation criterion for the order-one case in Question 4.32. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : ℤ) (m n : ℕ), 0 < m → 0 < n → Even K → (Even m ∨ Even n) →\n    benfieldLippard432Order K m = 1 →\n    (benfieldLippard432Order K n = 2 ∨ benfieldLippard432Order K n = 4) →\n    (benfieldLippard432Order K (Nat.lcm m n) = 1 ↔\n      padicValNat 2 (benfieldLippard432Rank K n) + padicValNat 2 (benfieldLippard432Order K n)\n        ≤ padicValNat 2 (benfieldLippard432Rank K m))\n",
+    "state": "preparing",
+    "target_digest": "a4668ce22cd0f7d5a81736dd32bf785b9b4eb375b8e9141cfde4c02d416efcf3"
+  },
+  "target_id": "proposition"
+}
