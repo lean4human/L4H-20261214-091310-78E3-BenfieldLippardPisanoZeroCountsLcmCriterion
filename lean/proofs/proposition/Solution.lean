@@ -3,7 +3,8 @@ import Target
 import D5.S1.Recurrence.Pisano.BenfieldLippardQuestion432
 
 open D5.S1.Recurrence.Pisano.BenfieldLippardQuestion432 (kFib kPeriod order rank question432_exact)
-open LucasEvenDescent
+open D5.S1.Recurrence.LucasEvenDescent
+  (lucasU lucas_recurrence entry_point_spec lucas_eq_zero_iff_entry_dvd)
 
 private theorem benfieldLippard432_fib_eq (K : ℤ) :
     ∀ i : ℕ, benfieldLippard432Fib K i = kFib K i := by
